@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Gemstones&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            color: #222;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px 200px;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        nav.toc {
+            position: sticky;
+            top: 30px;
+            background: rgba(255 255 255 / 0.85);
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            flex: 0 0 250px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0077b6;
+            user-select: none;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        nav.toc h3 {
+            margin-top: 0;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: inherit;
+        }
+
+        nav.toc a {
+            display: block;
+            margin: 12px 0;
+            color: inherit;
+            text-decoration: none;
+            padding-left: 12px;
+            border-left: 4px solid transparent;
+            border-radius: 4px;
+            transition: border-color 0.25s ease;
+        }
+
+        nav.toc a:hover,
+        nav.toc a.active {
+            border-left-color: #0077b6;
+            font-weight: 700;
+            color: #023e8a;
+        }
+
+        .content {
+            flex: 1;
+            background: #fff;
+            border-radius: 20px;
+            padding: 45px 50px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            max-width: 820px;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin: 0 0 40px;
+            text-align: center;
+            user-select: none;
+            font-family: "Rubik Gemstones", system-ui;
+            font-weight: 400;
+            font-style: normal;
+            text-shadow: 10px 10px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        h1:hover {
+            color: rgb(111, 0, 255);
+            font-size: 5.5rem;
+            transition: 0.6s, color 1s;
+            text-shadow: 10px 10px 15px rgba(111, 0, 255, 0.5);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 45px;
+            font-weight: 700;
+            color: #0077b6;
+            user-select: none;
+        }
+
+        h2::before {
+            content: attr(data-icon);
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 2.4rem;
+            line-height: 1;
+            color: #023e8a;
+            user-select: none;
+            transition: color 0.4s;
+        }
+
+        p,
+        ul {
+            font-size: 1.1rem;
+            margin-left: 8px;
+            color: inherit;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #023e8a;
+        }
+
+        pre.code-block {
+            background: #001f3f;
+            color: #ade8f4;
+            padding: 20px 25px;
+            border-radius: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            box-shadow: inset 0 0 10px #00b4d8;
+            margin-top: 30px;
+            user-select: text;
+        }
+
+        code.inline {
+            background: #00b4d8;
+            color: #001f3f;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.95rem;
+            user-select: text;
+        }
+
+        .gap,
+        .gap2 {
+            display: flex;
+            gap: 40px;
+        }
+
+        .gap {
+            flex-direction: column;
+        }
+
+        img {
+            width: 47%;
+            border-radius: 20px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.12);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            user-select: none;
+        }
+
+        img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18);
+        }
+
+        .imageDiv {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image {
+            width: 80%;
+            border: 1px solid gray;
+        }
+
+        section {
+            margin-bottom: 20px;
+            padding: 30px 35px;
+            border-radius: 20px;
+            background: #f0f8ff;
+            box-shadow: 0 15px 30px rgba(0, 123, 255, 0.15);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            user-select: none;
+        }
+
+        section:hover {
+            background: #e1f5fe;
+            box-shadow: 0 0 10px 5px rgb(0, 132, 255);
+        }
+
+        button {
+            background-color: #7e33f5;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 7px 5px black, inset 0 5px 5px black;
+        }
+
+        button:hover {
+            background-color: #6202fc;
+        }
+
+        @media (max-width: 900px) {
+            .wrapper {
+                flex-direction: column;
+                padding: 0 10px;
+            }
+
+            nav.toc {
+                position: relative;
+                top: auto;
+                margin-bottom: 25px;
+                max-width: 100%;
+                flex: none;
+            }
+
+            .content {
+                max-width: 100%;
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📘 SQL Notes</h1>
+
+        <section>
+            <h2>📝 1. Basic</h2>
+            <div>
+                <h2>🔰 Introduction</h2>
+                <p>SQL (Structured Query Language) is used for managing and manipulating relational databases like
+                    MySQL,
+                    PostgreSQL, Oracle, etc.</p>
+            </div>
+            <div class="gap">
+                <div class="gap2">
+                    <img src="images/basic1.png" alt="DataBase defination">
+                    <img src="images/basic4.png" alt="DataBase defination">
+                </div>
+                <div class="gap2">
+                    <img src="images/basic2.png" alt="SQL defination">
+                    <img src="images/basic3.png" alt="SQL use" title="SQL used for">
+                </div>
+                <div class="gap2">
+                    <img src="images/basic7.png" alt="Excel use">
+                    <img src="images/basic6.png" alt="DataBase use">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="imageDiv">
+                <img src="images/basic5.png" alt="SQL v/s NoSQL" class="image">
+            </div>
+        </section>
+
+        <section>
+            <h2>🔁 2. SQL vs NoSQL</h2>
+            <ul>
+                <li><strong>SQL:</strong> Structured, relational, tables (MySQL, PostgreSQL)</li>
+                <li><strong>NoSQL:</strong> Flexible schema, documents/graphs (MongoDB, Firebase)</li>
+                <li><strong>Use SQL when:</strong> Relationships, ACID needed</li>
+                <li><strong>Use NoSQL when:</strong> Unstructured, scalable, fast dev needed</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧱 3. SQL Data Types</h2>
+            <ul>
+                <li><strong>Numeric:</strong> INT, FLOAT, DECIMAL, BIGINT</li>
+                <li><strong>Text:</strong> CHAR(n), VARCHAR(n), TEXT</li>
+                <li><strong>Date/Time:</strong> DATE, TIME, DATETIME, TIMESTAMP</li>
+                <li><strong>Boolean:</strong> BOOLEAN</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧩 4. SQL Commands</h2>
+            <ul>
+                <li><code>DDL</code> – CREATE, ALTER, DROP</li>
+                <li><code>DML</code> – INSERT, UPDATE, DELETE</li>
+                <li><code>DQL</code> – SELECT</li>
+                <li><code>DCL</code> – GRANT, REVOKE</li>
+                <li><code>TCL</code> – COMMIT, ROLLBACK, SAVEPOINT</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔍 5. SELECT Syntax</h2>
+            <div class="code-block">
+                SELECT column1, column2
+                FROM table_name
+                WHERE condition
+                ORDER BY column ASC|DESC;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔗 6. JOINS</h2>
+            <ul>
+                <li><code>INNER JOIN</code> – Matching rows only</li>
+                <li><code>LEFT JOIN</code> – All rows from left + matches</li>
+                <li><code>RIGHT JOIN</code> – All rows from right + matches</li>
+                <li><code>FULL JOIN</code> – All rows from both tables</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔣 7. Constraints</h2>
+            <ul>
+                <li><code>PRIMARY KEY</code> – Unique + Not Null</li>
+                <li><code>FOREIGN KEY</code> – References another table</li>
+                <li><code>UNIQUE</code>, <code>NOT NULL</code>, <code>DEFAULT</code>, <code>CHECK</code></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📊 8. Aggregate Functions</h2>
+            <ul>
+                <li><code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MAX()</code>, <code>MIN()</code>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧮 9. Subqueries</h2>
+            <div class="code-block">
+                SELECT name
+                FROM employees
+                WHERE salary > (SELECT AVG(salary) FROM employees);
+            </div>
+        </section>
+
+        <section>
+            <h2>💾 10. Transactions</h2>
+            <div class="code-block">
+                BEGIN;
+                UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+                UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+                COMMIT;
+            </div>
+        </section>
+
+        <section>
+            <h2>📌 11. Indexes</h2>
+            <p>Used to speed up queries on large tables.</p>
+            <div class="code-block">
+                CREATE INDEX idx_name ON employees(name);
+            </div>
+        </section>
+
+        <section>
+            <h2>🖼️ 12. Views</h2>
+            <p>Virtual table based on SELECT query.</p>
+            <div class="code-block">
+                CREATE VIEW high_salary AS
+                SELECT name, salary FROM employees WHERE salary > 100000;
+            </div>
+        </section>
+
+        <section>
+            <h2>⚙️ 13. Stored Procedures</h2>
+            <p>Reusable SQL code block stored in the database.</p>
+            <div class="code-block">
+                CREATE PROCEDURE GetEmployees()
+                BEGIN
+                SELECT * FROM employees;
+                END;
+            </div>
+        </section>
+
+        <section>
+            <h2>🚨 14. Triggers</h2>
+            <p>Auto-execute a block when INSERT, UPDATE, or DELETE happens.</p>
+            <div class="code-block">
+                CREATE TRIGGER log_salary_update
+                BEFORE UPDATE ON employees
+                FOR EACH ROW
+                BEGIN
+                INSERT INTO salary_log(emp_id, old_salary, new_salary)
+                VALUES (OLD.id, OLD.salary, NEW.salary);
+                END;
+            </div>
+        </section>
+
+        <section>
+            <h2>📐 15. Normalization</h2>
+            <ul>
+                <li><strong>1NF:</strong> Atomic values</li>
+                <li><strong>2NF:</strong> Remove partial dependencies</li>
+                <li><strong>3NF:</strong> Remove transitive dependencies</li>
+                <li>Prevents redundancy, improves data integrity</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔧 16. Advanced SQL</h2>
+            <ul>
+                <li><code>CASE</code> – IF/ELSE logic</li>
+                <li><code>CTE (WITH)</code> – Common Table Expressions</li>
+                <li><code>Window Functions:</code> RANK(), DENSE_RANK(), ROW_NUMBER(), OVER()</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧠 17. ER Diagrams</h2>
+            <p>Entity Relationship diagrams visually represent the structure of a database (entities, attributes,
+                relationships).</p>
+        </section>
+
+        <section>
+            <h2>📌 18. Best Practices</h2>
+            <ul>
+                <li>Use indexing carefully</li>
+                <li>Use parameterized queries (to prevent SQL injection)</li>
+                <li>Backup before using <code>DELETE</code> or <code>DROP</code></li>
+                <li>Normalize your data</li>
+                <li>Keep queries readable with indentation and aliases</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>✅ 19. Sample WHERE Query</h2>
+            <div class="code-block">
+                SELECT name, salary
+                FROM employees
+                WHERE department = 'Sales' AND salary > 50000;
+            </div>
+        </section>
+
+        <section>
+            <h2>📝 20. Aliases</h2>
+            <p>Used to rename columns or tables temporarily in queries for readability.</p>
+            <div class="code-block">
+                SELECT e.name AS employee_name, d.name AS department_name
+                FROM employees e
+                JOIN departments d ON e.department_id = d.id;
+            </div>
+        </section>
+
+        <section>
+            <h2>📦 21. Temporary Tables</h2>
+            <p>Used to store intermediate results. Deleted automatically after session ends.</p>
+            <div class="code-block">
+                CREATE TEMPORARY TABLE temp_sales AS
+                SELECT * FROM sales WHERE year = 2023;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔄 22. UNION vs UNION ALL</h2>
+            <ul>
+                <li><code>UNION</code> – Combines results and removes duplicates</li>
+                <li><code>UNION ALL</code> – Combines results and keeps duplicates</li>
+            </ul>
+            <div class="code-block">
+                SELECT name FROM customers_us
+                UNION
+                SELECT name FROM customers_uk;
+            </div>
+        </section>
+
+        <section>
+            <h2>🚫 23. NULL Handling</h2>
+            <ul>
+                <li><code>IS NULL</code>, <code>IS NOT NULL</code></li>
+                <li><code>IFNULL()</code> – Replace NULL with default</li>
+                <li><code>COALESCE()</code> – Returns first non-null value</li>
+            </ul>
+            <div class="code-block">
+                SELECT name, IFNULL(phone, 'No Phone') FROM customers;
+            </div>
+        </section>
+
+        <section>
+            <h2>📤 24. Import / Export Data</h2>
+            <p><strong>Import:</strong> Load data from CSV or file</p>
+            <div class="code-block">
+                LOAD DATA INFILE 'data.csv'
+                INTO TABLE students
+                FIELDS TERMINATED BY ','
+                LINES TERMINATED BY '\n'
+                IGNORE 1 ROWS;
+            </div>
+            <p><strong>Export:</strong></p>
+            <div class="code-block">
+                SELECT * FROM students
+                INTO OUTFILE 'output.csv'
+                FIELDS TERMINATED BY ',';
+            </div>
+        </section>
+
+        <section>
+            <h2>🔍 25. Working with JSON</h2>
+            <p>Some SQL databases support JSON fields (e.g., MySQL, PostgreSQL).</p>
+            <div class="code-block">
+                -- MySQL example
+                SELECT JSON_EXTRACT(data, '$.email') AS email
+                FROM users;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔒 26. ACID Properties</h2>
+            <ul>
+                <li><strong>Atomicity:</strong> All or nothing</li>
+                <li><strong>Consistency:</strong> Valid state transition</li>
+                <li><strong>Isolation:</strong> Transactions don't affect each other</li>
+                <li><strong>Durability:</strong> Changes are permanent after commit</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧪 27. Sample SQL Interview Questions</h2>
+            <ul>
+                <li>What is the difference between <code>WHERE</code> and <code>HAVING</code>?</li>
+                <li>What is normalization? Types?</li>
+                <li>Explain ACID properties with examples</li>
+                <li>How is <code>DELETE</code> different from <code>TRUNCATE</code>?</li>
+                <li>Write a query to find the 2nd highest salary</li>
+                <li>What are window functions? When do you use them?</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔍 28. EXISTS vs IN</h2>
+            <p><strong>IN</strong> compares a value to a list of values. <strong>EXISTS</strong> checks if subquery
+                returns rows.</p>
+            <div class="code-block">
+                -- IN
+                SELECT name FROM employees
+                WHERE department_id IN (SELECT id FROM departments WHERE location = 'NY');
+
+                -- EXISTS
+                SELECT name FROM employees e
+                WHERE EXISTS (
+                SELECT 1 FROM departments d
+                WHERE d.id = e.department_id AND d.location = 'NY'
+                );
+            </div>
+        </section>
+
+        <section>
+            <h2>🏁 29. RANK vs DENSE_RANK vs ROW_NUMBER</h2>
+            <ul>
+                <li><code>ROW_NUMBER()</code>: Unique row number (no ties)</li>
+                <li><code>RANK()</code>: Leaves gaps in ranks for ties</li>
+                <li><code>DENSE_RANK()</code>: No gaps in ranking</li>
+            </ul>
+            <div class="code-block">
+                SELECT name, salary,
+                RANK() OVER (ORDER BY salary DESC) AS rank,
+                DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rank,
+                ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
+                FROM employees;
+            </div>
+        </section>
+
+        <section>
+            <h2>📚 30. Pagination with LIMIT & OFFSET</h2>
+            <p>Used to display limited results per page.</p>
+            <div class="code-block">
+                SELECT * FROM employees
+                ORDER BY name
+                LIMIT 10 OFFSET 20; -- Show 10 rows starting from the 21st row
+            </div>
+        </section>
+
+        <section>
+            <h2>🔧 31. Stored Functions</h2>
+            <p>Returns a single value. Can be used in SELECT, WHERE, etc.</p>
+            <div class="code-block">
+                CREATE FUNCTION get_bonus(salary INT)
+                RETURNS INT
+                DETERMINISTIC
+                BEGIN
+                RETURN salary * 0.10;
+                END;
+            </div>
+        </section>
+
+        <section>
+            <h2>🆗 32. UPSERT (MERGE / ON DUPLICATE)</h2>
+            <p>Insert if not exists, otherwise update.</p>
+            <div class="code-block">
+                -- MySQL
+                INSERT INTO products (id, name, price)
+                VALUES (1, 'Book', 20)
+                ON DUPLICATE KEY UPDATE price = 20;
+
+                -- SQL Server / Oracle
+                MERGE INTO products AS target
+                USING (SELECT 1 AS id, 'Book' AS name, 20 AS price) AS source
+                ON target.id = source.id
+                WHEN MATCHED THEN
+                UPDATE SET target.price = source.price
+                WHEN NOT MATCHED THEN
+                INSERT (id, name, price) VALUES (source.id, source.name, source.price);
+            </div>
+        </section>
+
+        <section>
+            <h2>🔁 33. Recursive Queries (WITH RECURSIVE)</h2>
+            <p>Used to work with hierarchical or tree-structured data.</p>
+            <div class="code-block">
+                WITH RECURSIVE hierarchy AS (
+                SELECT id, name, manager_id
+                FROM employees
+                WHERE manager_id IS NULL
+                UNION ALL
+                SELECT e.id, e.name, e.manager_id
+                FROM employees e
+                JOIN hierarchy h ON e.manager_id = h.id
+                )
+                SELECT * FROM hierarchy;
+            </div>
+        </section>
+
+        <section>
+            <h2>📦 34. Materialized Views</h2>
+            <p>Stores physical data from a query for faster access (supported in PostgreSQL, Oracle).</p>
+            <div class="code-block">
+                CREATE MATERIALIZED VIEW top_employees AS
+                SELECT * FROM employees WHERE salary > 100000;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔄 35. Pivoting Data</h2>
+            <p>Convert rows to columns using <code>CASE</code> or <code>PIVOT</code> (SQL Server).</p>
+            <div class="code-block">
+                SELECT
+                department,
+                SUM(CASE WHEN gender = 'Male' THEN 1 ELSE 0 END) AS male_count,
+                SUM(CASE WHEN gender = 'Female' THEN 1 ELSE 0 END) AS female_count
+                FROM employees
+                GROUP BY department;
+            </div>
+        </section>
+
+        <section>
+            <h2>🚀 36. SQL Performance Optimization Tips</h2>
+            <ul>
+                <li>Use indexes on columns in WHERE, JOIN, ORDER BY</li>
+                <li>Avoid SELECT *</li>
+                <li>Use LIMIT to restrict results</li>
+                <li>Analyze query plans (e.g., <code>EXPLAIN</code>)</li>
+                <li>Break complex queries into steps or temp tables</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧪 37. Common Interview Queries</h2>
+            <ul>
+                <li>Find the 2nd highest salary:
+                    <div class="code-block">
+                        SELECT MAX(salary) FROM employees
+                        WHERE salary < (SELECT MAX(salary) FROM employees); </div>
+                </li>
+                <li>Find duplicate rows:
+                    <div class="code-block">
+                        SELECT name, COUNT(*)
+                        FROM students
+                        GROUP BY name
+                        HAVING COUNT(*) > 1;
+                    </div>
+                </li>
+                <li>Employee(s) with max salary:
+                    <div class="code-block">
+                        SELECT * FROM employees
+                        WHERE salary = (SELECT MAX(salary) FROM employees);
+                    </div>
+                </li>
+            </ul>
+        </section>
+        <section>
+            <h2>🧠 38. IF / CASE Logic</h2>
+            <p>Used for conditional logic in queries.</p>
+            <div class="code-block">
+                SELECT name,
+                CASE
+                WHEN salary >= 100000 THEN 'High'
+                WHEN salary >= 50000 THEN 'Medium'
+                ELSE 'Low'
+                END AS salary_band
+                FROM employees;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔁 39. GROUP BY vs DISTINCT</h2>
+            <ul>
+                <li><code>GROUP BY</code> – Aggregates data (can use COUNT, SUM, etc.)</li>
+                <li><code>DISTINCT</code> – Returns unique values without aggregation</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🧪 40. DECODE() (Oracle only)</h2>
+            <p>Oracle-specific function similar to CASE</p>
+            <div class="code-block">
+                SELECT name,
+                DECODE(department,
+                'HR', 'Human Resources',
+                'IT', 'Tech',
+                'Other') AS department_name
+                FROM employees;
+            </div>
+        </section>
+
+        <section>
+            <h2>📊 41. SET Operators</h2>
+            <ul>
+                <li><code>UNION</code> – Combine & remove duplicates</li>
+                <li><code>UNION ALL</code> – Combine with duplicates</li>
+                <li><code>INTERSECT</code> – Common to both queries</li>
+                <li><code>EXCEPT</code> – Rows in first query, not in second</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔄 42. Cursors (for row-by-row logic)</h2>
+            <p>Used in stored procedures/functions to iterate over query results.</p>
+            <div class="code-block">
+                -- Pseudocode (MySQL)
+                DECLARE done INT DEFAULT 0;
+                DECLARE emp_id INT;
+                DECLARE cur CURSOR FOR SELECT id FROM employees;
+                DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+                OPEN cur;
+                read_loop: LOOP
+                FETCH cur INTO emp_id;
+                IF done THEN LEAVE read_loop; END IF;
+                -- Do something with emp_id
+                END LOOP;
+                CLOSE cur;
+            </div>
+        </section>
+
+        <section>
+            <h2>🚨 43. Error Handling (TRY...CATCH)</h2>
+            <p>Available in T-SQL (SQL Server)</p>
+            <div class="code-block">
+                BEGIN TRY
+                -- risky SQL
+                INSERT INTO test VALUES ('abc');
+                END TRY
+                BEGIN CATCH
+                SELECT ERROR_MESSAGE() AS ErrorMessage;
+                END CATCH
+            </div>
+        </section>
+
+        <section>
+            <h2>🧩 44. Dynamic SQL</h2>
+            <p>SQL built and executed at runtime.</p>
+            <div class="code-block">
+                -- SQL Server
+                DECLARE @sql NVARCHAR(MAX);
+                SET @sql = 'SELECT * FROM ' + @tableName;
+                EXEC sp_executesql @sql;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔐 45. SQL Injection Prevention</h2>
+            <ul>
+                <li>Use prepared/parameterized queries</li>
+                <li>Never concatenate raw user input into SQL</li>
+                <li>Validate and sanitize inputs</li>
+                <li>Use ORM libraries or stored procedures</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📐 46. Window Frame Clauses</h2>
+            <p>Control rows in the window for functions like SUM, AVG, etc.</p>
+            <div class="code-block">
+                SELECT name, salary,
+                SUM(salary) OVER (
+                ORDER BY salary
+                ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING
+                ) AS salary_window
+                FROM employees;
+            </div>
+        </section>
+
+        <section>
+            <h2>📆 47. Advanced Date Functions</h2>
+            <ul>
+                <li><code>DATEDIFF()</code> – Days between dates</li>
+                <li><code>DATE_ADD()</code>, <code>DATE_SUB()</code> – Add or subtract time</li>
+                <li><code>EXTRACT()</code> – Get parts of a date</li>
+            </ul>
+            <div class="code-block">
+                SELECT name, DATEDIFF(NOW(), hire_date) AS days_worked FROM employees;
+            </div>
+        </section>
+
+        <section>
+            <h2>🧱 48. Partitioned Tables</h2>
+            <p>Large tables split across partitions to improve performance.</p>
+            <ul>
+                <li>Partition by range, list, hash, or key</li>
+                <li>Supported in MySQL, PostgreSQL, Oracle</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔢 49. AUTO_INCREMENT / SEQUENCE</h2>
+            <p>Auto-generates unique values for primary keys</p>
+            <div class="code-block">
+                -- MySQL
+                CREATE TABLE users (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                name VARCHAR(100)
+                );
+
+                -- PostgreSQL / Oracle
+                CREATE SEQUENCE user_seq START WITH 1 INCREMENT BY 1;
+            </div>
+        </section>
+
+        <section>
+            <h2>🛠️ 50. Popular SQL Tools & IDEs</h2>
+            <ul>
+                <li><strong>MySQL Workbench</strong> – Visual design + query tool</li>
+                <li><strong>pgAdmin</strong> – PostgreSQL management</li>
+                <li><strong>DBeaver</strong> – Multi-database universal tool</li>
+                <li><strong>DataGrip</strong> – JetBrains IDE for SQL pros</li>
+                <li><strong>Azure Data Studio</strong> – Great for MS SQL + Notebooks</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔒 51. Locking & Concurrency Control</h2>
+            <p>Controls how multiple transactions interact simultaneously to avoid conflicts.</p>
+            <ul>
+                <li>Shared locks (read)</li>
+                <li>Exclusive locks (write)</li>
+                <li>Deadlocks & how to handle them</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>⚙️ 52. Isolation Levels</h2>
+            <p>Defines how transaction integrity is visible to others.</p>
+            <ul>
+                <li><strong>READ UNCOMMITTED:</strong> Dirty reads allowed</li>
+                <li><strong>READ COMMITTED:</strong> Prevents dirty reads</li>
+                <li><strong>REPEATABLE READ:</strong> Prevents non-repeatable reads</li>
+                <li><strong>SERIALIZABLE:</strong> Full isolation, slow but safe</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📝 53. Query Execution Plans</h2>
+            <p>Use <code>EXPLAIN</code> to analyze how SQL runs your queries and optimize them.</p>
+        </section>
+
+        <section>
+            <h2>🔎 54. Full-Text Search</h2>
+            <p>Allows searching within text columns using indexes.</p>
+            <div class="code-block">
+                -- MySQL
+                SELECT * FROM articles
+                WHERE MATCH(content) AGAINST ('database' IN NATURAL LANGUAGE MODE);
+            </div>
+        </section>
+
+        <section>
+            <h2>⏳ 55. Temporal Tables (System-Versioned Tables)</h2>
+            <p>Keep track of historical data automatically (supported in SQL Server, etc.).</p>
+            <div class="code-block">
+                CREATE TABLE employees_history (
+                id INT PRIMARY KEY,
+                name VARCHAR(100),
+                valid_from DATETIME,
+                valid_to DATETIME,
+                PERIOD FOR SYSTEM_TIME (valid_from, valid_to)
+                ) WITH SYSTEM VERSIONING;
+            </div>
+        </section>
+
+        <section>
+            <h2>🌍 56. Geospatial Data Types & Queries</h2>
+            <p>Store and query location data like points, polygons, distances.</p>
+            <div class="code-block">
+                -- PostGIS example
+                SELECT name FROM places
+                WHERE ST_DWithin(geom, ST_MakePoint(-73.97, 40.77), 1000);
+            </div>
+        </section>
+
+        <section>
+            <h2>📊 57. JSON_TABLE & LATERAL JOIN</h2>
+            <p>Extract JSON arrays into relational rows.</p>
+            <div class="code-block">
+                -- MySQL example
+                SELECT jt.*
+                FROM orders o,
+                JSON_TABLE(o.items, '$[*]' COLUMNS (
+                item_name VARCHAR(100) PATH '$.name',
+                qty INT PATH '$.qty'
+                )) AS jt;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔁 58. Recursive CTE Tricks</h2>
+            <p>Advanced uses include generating sequences, tree traversals, and graph algorithms.</p>
+            <div class="code-block">
+                WITH RECURSIVE seq AS (
+                SELECT 1 AS n
+                UNION ALL
+                SELECT n + 1 FROM seq WHERE n < 10 ) SELECT * FROM seq; </div>
+        </section>
+
+        <section>
+            <h2>🔗 59. CROSS APPLY / OUTER APPLY (SQL Server)</h2>
+            <p>Invoke table-valued functions per row or join correlated subqueries.</p>
+            <div class="code-block">
+                SELECT e.name, d.*
+                FROM employees e
+                CROSS APPLY dbo.GetDepartments(e.id) d;
+            </div>
+        </section>
+
+        <section>
+            <h2>📄 60. Using XML in SQL</h2>
+            <p>Store and query XML data with XML-specific functions.</p>
+            <div class="code-block">
+                -- SQL Server example
+                SELECT
+                EmployeeData.value('(/Employee/Name)[1]', 'VARCHAR(100)') AS EmployeeName
+                FROM EmployeesXML;
+            </div>
+        </section>
+
+        <section>
+            <h2>⏳ 61. Temporary Tables</h2>
+            <p>Tables that exist only for the duration of a session or procedure.</p>
+            <div class="code-block">
+                CREATE TEMPORARY TABLE temp_sales AS
+                SELECT * FROM sales WHERE sale_date > '2023-01-01';
+            </div>
+        </section>
+
+        <section>
+            <h2>📋 62. CTE vs Temporary Tables</h2>
+            <ul>
+                <li><strong>CTEs</strong> are query-scoped, used for readability & recursion.</li>
+                <li><strong>Temporary tables</strong> are physical tables, good for indexing intermediate results.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>⚙️ 63. Query Hints & Optimizer Directives</h2>
+            <p>Force the optimizer to choose specific indexes or join methods.</p>
+            <div class="code-block">
+                SELECT * FROM orders WITH (INDEX(idx_order_date))
+                WHERE order_date > '2023-01-01';
+            </div>
+        </section>
+
+        <section>
+            <h2>👻 64. Invisible Indexes (MySQL)</h2>
+            <p>Indexes that exist but optimizer ignores unless explicitly used.</p>
+        </section>
+
+        <section>
+            <h2>🔢 65. Table Variables (SQL Server)</h2>
+            <p>Lightweight, scoped tables mainly for procedural logic.</p>
+            <div class="code-block">
+                DECLARE @TempTable TABLE (
+                ID INT,
+                Name VARCHAR(50)
+                );
+                INSERT INTO @TempTable VALUES (1, 'Test');
+            </div>
+        </section>
+
+        <section>
+            <h2>📈 66. WITH TIES in ORDER BY</h2>
+            <p>Returns additional rows that tie on the ORDER BY criteria.</p>
+            <div class="code-block">
+                SELECT TOP 5 WITH TIES *
+                FROM employees
+                ORDER BY salary DESC;
+            </div>
+        </section>
+
+        <section>
+            <h2>✅ 67. CHECK Constraints</h2>
+            <p>Enforce data integrity by restricting column values.</p>
+            <div class="code-block">
+                ALTER TABLE employees
+                ADD CONSTRAINT chk_salary CHECK (salary > 0);
+            </div>
+        </section>
+
+        <section>
+            <h2>🧮 68. Computed / Generated Columns</h2>
+            <p>Columns calculated from other columns automatically.</p>
+            <div class="code-block">
+                ALTER TABLE employees
+                ADD full_name AS CONCAT(first_name, ' ', last_name);
+            </div>
+        </section>
+
+        <section>
+            <h2>🎯 69. Partial Indexes</h2>
+            <p>Indexes only on rows matching a filter condition (PostgreSQL).</p>
+            <div class="code-block">
+                CREATE INDEX idx_active_users ON users (last_login)
+                WHERE active = true;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔤 70. Collations and Case Sensitivity</h2>
+            <p>Define how string comparisons behave regarding case and accents.</p>
+        </section>
+
+        <section>
+            <h2>⏰ 71. Event Scheduling (MySQL)</h2>
+            <p>Run SQL statements on a schedule.</p>
+            <div class="code-block">
+                CREATE EVENT monthly_cleanup
+                ON SCHEDULE EVERY 1 MONTH
+                DO DELETE FROM logs WHERE log_date < NOW() - INTERVAL 6 MONTH; </div>
+        </section>
+
+        <section>
+            <h2>🔒 72. Data Masking</h2>
+            <p>Hide sensitive data dynamically (supported in some RDBMS).</p>
+        </section>
+
+        <section>
+            <h2>🚫 73. Handling NULLs: ISNULL vs COALESCE</h2>
+            <p>
+                <code>ISNULL(expr, replacement)</code> replaces NULLs (SQL Server specific).<br>
+                <code>COALESCE(expr1, expr2, ...)</code> returns the first non-NULL.
+            </p>
+            <div class="code-block">
+                SELECT COALESCE(phone_home, phone_mobile, 'N/A') AS contact_number
+                FROM contacts;
+            </div>
+        </section>
+
+        <section>
+            <h2>🔄 74. Pivot and Unpivot (Advanced)</h2>
+            <p>Transform rows into columns (pivot) and vice versa (unpivot).</p>
+            <div class="code-block">
+                -- SQL Server pivot example
+                SELECT *
+                FROM (
+                SELECT Year, Quarter, Sales FROM sales_data
+                ) AS src
+                PIVOT (
+                SUM(Sales) FOR Quarter IN ([Q1], [Q2], [Q3], [Q4])
+                ) AS pvt;
+            </div>
+        </section>
+
+        <section>
+            <h2>📊 75. Explain Plans and Statistics</h2>
+            <p>Understand and optimize queries by analyzing execution plans.</p>
+            <div class="code-block">
+                EXPLAIN ANALYZE SELECT * FROM orders WHERE order_date > '2023-01-01';
+            </div>
+        </section>
+
+        <section>
+            <h2>👻 76. Invisible Columns</h2>
+            <p>Columns that exist but are hidden by default in SELECT * queries.</p>
+            <div class="code-block">
+                ALTER TABLE employees ADD (ssn VARCHAR2(11) INVISIBLE);
+            </div>
+        </section>
+
+        <section>
+            <h2>📦 77. Data Compression in SQL</h2>
+            <p>Reduce storage footprint with compression at table or index level.</p>
+            <div class="code-block">
+                CREATE TABLE sales (
+                id INT,
+                data VARCHAR(100)
+                ) COMPRESS FOR OLTP;
+            </div>
+        </section>
+
+        <section>
+            <h2>🛠️ 78. Materialized Views Refresh Strategies</h2>
+            <ul>
+                <li><strong>Complete:</strong> Rebuild entire view</li>
+                <li><strong>Fast:</strong> Apply incremental changes</li>
+                <li><strong>Force:</strong> Try fast, fallback to complete</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📊 79. Histogram Statistics</h2>
+            <p>Improve optimizer accuracy on column data distribution.</p>
+            <div class="code-block">
+                ANALYZE TABLE employees COMPUTE STATISTICS FOR COLUMNS salary;
+            </div>
+        </section>
+
+        <section>
+            <h2>⚡ 80. Event-Driven SQL (Advanced Triggers)</h2>
+            <p>Triggers that respond to system or DDL events, not just DML.</p>
+        </section>
+
+        <section>
+            <h2>🧩 81. Polymorphic Table Functions (Oracle)</h2>
+            <p>Functions returning different table structures based on input.</p>
+        </section>
+
+        <section>
+            <h2>⏳ 82. Temporal Validity and Bi-temporal Tables</h2>
+            <p>Track both transaction time and valid time for full data lineage.</p>
+        </section>
+
+        <section>
+            <h2>🔢 83. Array Data Types & Operations</h2>
+            <p>Store and query arrays (PostgreSQL, Oracle).</p>
+            <div class="code-block">
+                SELECT * FROM users WHERE 3 = ANY(favorite_numbers);
+            </div>
+        </section>
+
+        <section>
+            <h2>📈 84. Extended Statistics</h2>
+            <p>Multi-column stats to help optimizer with correlated columns.</p>
+        </section>
+
+        <section>
+            <h2>⚖️ 85. Resource Governor (SQL Server)</h2>
+            <p>Control CPU, memory use per workload or user.</p>
+        </section>
+
+        <section>
+            <h2>📚 86. Query Store (SQL Server)</h2>
+            <p>Track query performance history and force plans.</p>
+        </section>
+
+        <section>
+            <h2>🔐 87. Row-Level Security</h2>
+            <p>Restrict access to rows based on user context.</p>
+        </section>
+
+        <section>
+            <h2>📜 88. JSON Path Expressions</h2>
+            <p>Navigate and extract nested JSON objects.</p>
+            <div class="code-block">
+                SELECT JSON_VALUE(data, '$.address.city') AS city FROM customers;
+            </div>
+        </section>
+
+        <section>
+            <h2>📦 89. Hybrid Columnar Compression</h2>
+            <p>Specialized compression optimized for data warehouse workloads.</p>
+        </section>
+
+        <section>
+            <h2>🧠 90. Adaptive Query Processing</h2>
+            <p>Runtime query plan adjustments based on actual data flow.</p>
+        </section>
+
+        <section>
+            <h2>🔀 91. Sharding and Horizontal Partitioning</h2>
+            <p>Distribute data across multiple databases or servers to improve scalability.</p>
+        </section>
+
+        <section>
+            <h2>🔄 92. Change Data Capture (CDC)</h2>
+            <p>Track and capture data changes for ETL or auditing purposes.</p>
+        </section>
+
+        <section>
+            <h2>⏳ 93. Temporal Querying</h2>
+            <p>Query data as it existed at a specific point in time.</p>
+            <div class="code-block">
+                SELECT * FROM employees FOR SYSTEM_TIME AS OF '2024-01-01';
+            </div>
+        </section>
+
+        <section>
+            <h2>📐 94. Window Function Frames: RANGE vs ROWS</h2>
+            <p>
+                <code>ROWS</code> counts physical rows;<br>
+                <code>RANGE</code> counts logical range of values.
+            </p>
+        </section>
+
+        <section>
+            <h2>🧩 95. JSON Aggregation Functions</h2>
+            <p>Aggregate data into JSON arrays or objects.</p>
+            <div class="code-block">
+                SELECT JSON_ARRAYAGG(name) AS employee_names FROM employees;
+            </div>
+        </section>
+
+        <section>
+            <h2>🌐 96. Cross Database Queries</h2>
+            <p>Query data across multiple databases within the same server.</p>
+        </section>
+
+        <section>
+            <h2>🔗 97. Database Links / Federated Queries</h2>
+            <p>Access tables on remote servers/databases transparently.</p>
+        </section>
+
+        <section>
+            <h2>📥 98. Materialized View Logs / Change Tracking</h2>
+            <p>Track changes to base tables to enable fast materialized view refreshes.</p>
+        </section>
+
+        <section>
+            <h2>👻 99. Invisible Indexes Maintenance</h2>
+            <p>Monitor invisible indexes and decide when to make them visible.</p>
+        </section>
+
+        <section>
+            <h2>📊 100. Statistics Histograms and Their Impact</h2>
+            <p>Accurate histograms help the optimizer choose better query plans.</p>
+        </section>
+
+        <section>
+            <h2>⚡ 101. Query Parallelism</h2>
+            <p>Split queries into parallel threads to improve performance.</p>
+        </section>
+
+        <section>
+            <h2>🔐 102. Optimistic vs Pessimistic Locking</h2>
+            <ul>
+                <li><strong>Optimistic:</strong> No locks upfront; conflicts handled at commit</li>
+                <li><strong>Pessimistic:</strong> Locks acquired before operations</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🗃️ 103. Sparse Columns (SQL Server)</h2>
+            <p>Optimize storage for columns that contain mostly NULLs.</p>
+        </section>
+
+        <section>
+            <h2>🧱 104. User-Defined Types (UDTs)</h2>
+            <p>Create custom data types to enforce domain logic.</p>
+        </section>
+
+        <section>
+            <h2>⏳ 105. Temporal Tables and Time Travel Queries</h2>
+            <p>Track historical data changes and query past states.</p>
+        </section>
+
+    </div>
+    <script>
+        document.documentElement.style.scrollBehavior = "smooth";
+
+        // Expand/Collapse Sections
+        document.querySelectorAll("section h2").forEach(header => {
+            const section = header.parentElement;
+            const content = [...section.children].filter(el => el !== header);
+            // Wrap content in a div for animation
+            const wrapper = document.createElement("div");
+            wrapper.classList.add("collapsible-wrapper");
+            content.forEach(el => wrapper.appendChild(el));
+            section.appendChild(wrapper);
+        });
+        // Scroll to Top Button
+        const scrollBtn = document.createElement("button");
+        scrollBtn.textContent = "⬆️";
+        scrollBtn.style.position = "fixed";
+        scrollBtn.style.bottom = "20px";
+        scrollBtn.style.right = "20px";
+        scrollBtn.style.padding = "10px";
+        scrollBtn.style.fontSize = "30px";
+        scrollBtn.style.display = "none";
+        scrollBtn.style.zIndex = "1000";
+        scrollBtn.style.background = "";
+        scrollBtn.style.borderRadius = "50%";
+        document.body.appendChild(scrollBtn);
+
+        scrollBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        window.addEventListener("scroll", () => {
+            scrollBtn.style.display = window.scrollY > 300 ? "block" : "none";
+        });
+        
+    </script>
+</body>
+
+</html>

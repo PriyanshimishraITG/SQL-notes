@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SQL Notes - Interactive Study Guide</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  /* Sidebar */
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 100%;
+    background: #1e293b;
+    color: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #334155;
+    overflow-y: auto;
+    padding: 20px 15px 20px 20px;
+  }
+  #sidebar h1 {
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 1px;
+    user-select: none;
+  }
+  #searchInput {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    width: 100%;
+    outline: none;
+    background: #334155;
+    color: #e2e8f0;
+  }
+  #searchInput::placeholder {
+    color: #94a3b8;
+  }
+  #navList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+  }
+  #navList li {
+    margin-bottom: 8px;
+  }
+  #navList li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    display: block;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  #navList li a:hover,
+  #navList li a.active {
+    background: #2563eb;
+    color: #fff;
+  }
+  /* Content area */
+  #content {
+    margin-left: 320px;
+    padding: 30px 40px;
+    height: 100vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+  section {
+    margin-bottom: 3.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  h2 {
+    font-size: 1.5rem;
+    color: #1e293b;
+    margin-bottom: 0.8rem;
+  }
+  p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: #475569;
+  }
+  ul {
+    margin-left: 1.3rem;
+    margin-bottom: 1rem;
+    color: #475569;
+  }
+  li {
+    margin-bottom: 0.4rem;
+  }
+  /* Code blocks */
+  pre.code-block {
+    background: #0f172a;
+    color: #e0e7ff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'Source Code Pro', monospace, monospace;
+    font-size: 0.9rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+  /* Responsive */
+  @media (max-width: 900px) {
+    #sidebar {
+      width: 100%;
+      height: 240px;
+      position: relative;
+      border-right: none;
+      border-bottom: 2px solid #334155;
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      padding: 10px 5px;
+    }
+    #sidebar h1 {
+      flex: 0 0 220px;
+      margin-bottom: 0;
+      padding-left: 10px;
+      text-align: left;
+      font-size: 1.3rem;
+      align-self: center;
+    }
+    #searchInput {
+      flex: 1 1 auto;
+      margin: 0 10px;
+    }
+    #navList {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      flex-grow: 1;
+      margin: 0;
+    }
+    #navList li {
+      margin: 0 8px 0 0;
+    }
+    #content {
+      margin-left: 0;
+      height: calc(100vh - 240px);
+      padding: 20px 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav id="sidebar" aria-label="Sidebar navigation">
+  <h1>SQL Notes</h1>
+  <input id="searchInput" type="search" placeholder="Search notes..." aria-label="Search notes" />
+  <ul id="navList"></ul>
+</nav>
+
+<main id="content" tabindex="0" role="main" aria-label="SQL Notes Content">
+  <!-- Sections inserted by JS -->
+</main>
+
+<script>
+  // All notes data in JS (id, title, content)
+  const notes = [
+    {id: 1, title: "What is SQL?", content: `<p>SQL (Structured Query Language) is used to manage and manipulate relational databases.</p>`},
+    {id: 2, title: "Basic SQL Syntax", content: `<p>SQL commands generally follow this structure: <code>SELECT ... FROM ... WHERE ...;</code></p>`},
+    {id: 3, title: "SELECT Statement", content: `<p>Used to select data from a database.</p><div class="code-block"><pre>SELECT column1, column2 FROM table_name;</pre></div>`},
+    {id: 4, title: "WHERE Clause", content: `<p>Filters records based on specified conditions.</p><div class="code-block"><pre>SELECT * FROM employees WHERE age > 30;</pre></div>`},
+    {id: 5, title: "ORDER BY Clause", content: `<p>Sorts the result set.</p><div class="code-block"><pre>SELECT * FROM employees ORDER BY salary DESC;</pre></div>`},
+    {id: 6, title: "INSERT INTO", content: `<p>Insert new records into a table.</p><div class="code-block"><pre>INSERT INTO employees (name, age) VALUES ('John', 28);</pre></div>`},
+    {id: 7, title: "UPDATE Statement", content: `<p>Update existing records.</p><div class="code-block"><pre>UPDATE employees SET salary = 5000 WHERE id = 1;</pre></div>`},
+    {id: 8, title: "DELETE Statement", content: `<p>Delete records from a table.</p><div class="code-block"><pre>DELETE FROM employees WHERE id = 2;</pre></div>`},
+    {id: 9, title: "JOIN Types", content: `<p>Combine rows from two or more tables.</p><ul><li>INNER JOIN</li><li>LEFT JOIN</li><li>RIGHT JOIN</li><li>FULL OUTER JOIN</li></ul>`},
+    {id: 10, title: "Aggregate Functions", content: `<p>Perform calculations on multiple rows.</p><ul><li>COUNT()</li><li>SUM()</li><li>AVG()</li><li>MAX()</li><li>MIN()</li></ul>`},
+    // ... Add all other notes here in the same format (id, title, content) ...
+    // For demo, adding a few more based on your earlier notes:
+    {id: 11, title: "GROUP BY Clause", content: `<p>Group rows sharing a property so aggregate functions can be applied.</p><div class="code-block"><pre>SELECT department, COUNT(*) FROM employees GROUP BY department;</pre></div>`},
+    {id: 12, title: "HAVING Clause", content: `<p>Filter groups after grouping.</p><div class="code-block"><pre>SELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 5;</pre></div>`},
+    {id: 13, title: "Subqueries", content: `<p>A query inside another query.</p><div class="code-block"><pre>SELECT * FROM employees WHERE department_id IN (SELECT id FROM departments WHERE name = 'Sales');</pre></div>`},
+    // Skipping to some advanced ones for brevity
+    {id: 51, title: "Locking & Concurrency Control", content: `<p>Controls how multiple transactions interact simultaneously to avoid conflicts.</p><ul><li>Shared locks (read)</li><li>Exclusive locks (write)</li><li>Deadlocks & how to handle them</li></ul>`},
+    {id: 52, title: "Isolation Levels (READ COMMITTED, SERIALIZABLE, etc.)", content: `<p>Defines how transaction integrity is visible to others.</p><ul><li><strong>READ UNCOMMITTED:</strong> Dirty reads allowed</li><li><strong>READ COMMITTED:</strong> Prevents dirty reads</li><li><strong>REPEATABLE READ:</strong> Prevents non-repeatable reads</li><li><strong>SERIALIZABLE:</strong> Full isolation, slow but safe</li></ul>`},
+    {id: 105, title: "Temporal Tables and Time Travel Queries", content: `<p>Track historical data changes and query past states.</p>`},
+  ];
+
+  // Populate sidebar navigation and main content
+  const navList = document.getElementById('navList');
+  const content = document.getElementById('content');
+
+  function createNavItem(note) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `#note-${note.id}`;
+    a.textContent = `${note.id}. ${note.title}`;
+    a.dataset.id = note.id;
+    li.appendChild(a);
+    return li;
+  }
+
+  function createContentSection(note) {
+    const section = document.createElement('section');
+    section.id = `note-${note.id}`;
+    const h2 = document.createElement('h2');
+    h2.textContent = `${note.id}. ${note.title}`;
+    section.appendChild(h2);
+    const div = document.createElement('div');
+    div.innerHTML = note.content;
+    section.appendChild(div);
+    return section;
+  }
+
+  function renderAllNotes() {
+    navList.innerHTML = '';
+    content.innerHTML = '';
+    notes.forEach(note => {
+      navList.appendChild(createNavItem(note));
+      content.appendChild(createContentSection(note));
+    });
+  }
+
+  renderAllNotes();
+
+  // Handle sidebar active state on scroll
+  const navLinks = () => Array.from(navList.querySelectorAll('a'));
+  function onScroll() {
+    let scrollPosition = window.scrollY + 120; // adjust for header padding
+    let selectedId = null;
+    for (let i = notes.length - 1; i >= 0; i--) {
+      const section = document.getElementById(`note-${notes[i].id}`);
+      if (section.offsetTop <= scrollPosition) {
+        selectedId = notes[i].id;
+        break;
+      }
+    }
+    navLinks().forEach(link => {
+      link.classList.toggle('active', link.dataset.id == selectedId);
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // Smooth scroll on nav click
+  navList.addEventListener('click', e => {
+    if (e.target.tagName === 'A') {
+      e.preventDefault();
+      const id = e.target.dataset.id;
+      const target = document.getElementById(`note-${id}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
+
+  // Search filter
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', e => {
+    const term = e.target.value.toLowerCase();
+    navList.querySelectorAll('li').forEach(li => {
+      const a = li.querySelector('a');
+      const note = notes.find(n => n.id == a.dataset.id);
+      const combinedText = (note.title + ' ' + note.content).toLowerCase();
+      if (combinedText.includes(term)) {
+        li.style.display = '';
+        document.getElementById(`note-${note.id}`).style.display = '';
+      } else {
+        li.style.display = 'none';
+        document.getElementById(`note-${note.id}`).style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
